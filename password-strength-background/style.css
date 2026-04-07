@@ -1,0 +1,28 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  overflow: hidden;
+  margin: 0;
+}
+
+.background {
+  background: url("https://images.unsplash.com/photo-1556745757-8d76bdb6984b")
+    no-repeat center center/cover;
+  /* Posicionamento absoluto para cobrir toda a tela atrás do formulário */
+  position: absolute;
+  /* Margens negativas para evitar bordas brancas durante o efeito de desfoque */
+  top: -20px;
+  bottom: -20px;
+  left: -20px;
+  right: -20px;
+  z-index: -1;
+  /* Valor inicial correspondente à lógica do script.js */
+  filter: blur(20px);
+}

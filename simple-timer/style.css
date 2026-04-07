@@ -1,0 +1,20 @@
+/* Variável global que será controlada pelo JavaScript */
+:root {
+  --degrees: 0deg;
+}
+
+/* Gradiente cônico que cria o efeito de preenchimento do cronômetro */
+.bg-conic {
+  background: conic-gradient(
+    transparent 0deg,
+    transparent var(--degrees),
+    white var(--degrees),
+    white 360deg
+  );
+}
+
+.hand {
+  /* Define que a rotação acontece a partir da base inferior do ponteiro */
+  transform-origin: bottom center;
+  transform: rotate(var(--degrees));
+}

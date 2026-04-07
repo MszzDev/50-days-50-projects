@@ -1,0 +1,79 @@
+@import url("https://fonts.googleapis.com/css?family=Open+Sans&display=swap");
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: rgba(155, 89, 182, 0.7);
+  font-family: "Open Sans", sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  margin: 0;
+}
+
+/* Simulação do hardware do celular */
+.phone {
+  position: relative;
+  overflow: hidden;
+  border: 3px solid #eee;
+  border-radius: 15px;
+  height: 600px;
+  width: 340px;
+  background-color: #fff;
+}
+
+.phone .content {
+  opacity: 0; /* Começa invisível */
+  object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
+  /* Altura total menos a altura da nav (60px) */
+  height: calc(100% - 60px);
+  width: 100%;
+  transition: opacity 0.4s ease;
+}
+
+.phone .content.show {
+  opacity: 1; /* Torna-se visível quando recebe a classe .show */
+}
+
+nav {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+}
+
+nav ul {
+  background-color: #fff;
+  display: flex;
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+  height: 60px;
+  border-top: 1px solid #eee;
+}
+
+nav li {
+  color: #777;
+  cursor: pointer;
+  flex: 1; /* Distribui os itens igualmente na horizontal */
+  padding: 10px;
+  text-align: center;
+  transition: color 0.3s ease;
+}
+
+nav ul li p {
+  font-size: 12px;
+  margin: 2px 0;
+}
+
+/* Estado de hover e ativo para destacar a aba selecionada */
+nav ul li:hover,
+nav ul li.active {
+  color: #8e44ad;
+}

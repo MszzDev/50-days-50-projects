@@ -1,0 +1,62 @@
+@import url("https://fonts.googleapis.com/css?family=Heebo:300&display=swap");
+
+* {
+  box-sizing: border-box;
+}
+
+/* Variáveis para controle de tema (Theming) */
+:root {
+  --primary-color: #000;
+  --secondary-color: #fff;
+}
+
+/* Transição aplicada ao html inteiro para um efeito suave ao trocar de tema */
+html {
+  transition: all 0.5s ease-in;
+}
+
+/* Reatribuição das variáveis quando a classe dark está ativa */
+html.dark {
+  --primary-color: #fff;
+  --secondary-color: #333;
+  background-color: #111;
+  color: var(--primary-color);
+}
+
+body {
+  font-family: "Heebo", sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  overflow: hidden;
+  margin: 0;
+}
+
+.needle {
+  background-color: var(--primary-color);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  height: 65px;
+  width: 3px;
+  /* Define que o ponto fixo da rotação é a base (bottom center) do ponteiro */
+  transform-origin: bottom center;
+  transition: all 0.5s ease-in linear;
+}
+
+.needle.second {
+  background-color: #e74c3c; /* Ponteiro de segundos em destaque (vermelho) */
+}
+
+.center-point::after {
+  content: "";
+  background-color: var(--primary-color);
+  width: 5px;
+  height: 5px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
